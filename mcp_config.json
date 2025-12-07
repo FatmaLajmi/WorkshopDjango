@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "conference-assistant": {
+      "command": "D:/Fatma/Esprit/3eme_annee/Python/GestionConference/env/Scripts/python.exe",
+      "args": [
+        "D:/Fatma/Esprit/3eme_annee/Python/GestionConference/mcp_server.py"
+      ]
+    }
+  }
+}
