@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>la liste des conférences</h2>
+{% if user.is_authenticated and user.role == "comitte"%}
+<button><a href="{% url 'conference_form' %}">Add a conference</a> </button>
+{% endif %}
+<table border="1">
+    <tr>
+        <td>Title</td>
+        <td>Location</td>
+        <td>action</td>
+    {% for c in list %}
+        <tr>
+            <td>{{c.name}}</td>
+            <td>{{c.location}}</td>
+            <td>
+                <a href="{% url 'conference_details' c.pk %}">Details</a>
+                {% if user.is_authenticated and user.role == "comitte"%}
+                <a href="{% url 'conference_edit' c.pk %}">Edit</a>
+                <a href="{% url 'conference_delete' c.pk %}">Delete</a>
+                {% endif %}
+            </td>
+        </tr>
+    {% endfor %}
+</table>
+{% endblock %}

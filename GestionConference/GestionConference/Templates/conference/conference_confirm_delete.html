@@ -1,0 +1,6 @@
+<p>Do you want to delete {{object.name}}?</p>
+<form method="post">
+    {%csrf_token %}
+    <button type="submit">YES</button>
+    <button><a href="{% url 'conference_list' %}">No</a></button>
+</form>
